@@ -4,7 +4,7 @@ This is a preparation worksheet, not a substitute for the questionnaire presente
 
 ## App content profile
 
-NARADA is a professional productivity/reference application containing banking-regulation text, editorial summaries, official-source links, local notes, and licensing checklists.
+NARADA is a professional productivity/reference application containing banking-regulation text, editorial summaries, official-source links and offline PDF reading.
 
 Expected content characteristics for the current build:
 
@@ -20,7 +20,7 @@ Expected content characteristics for the current build:
 - Location sharing: none.
 - Social networking: none.
 - Web browsing: external official-source HTTPS links can be opened in the user's browser; NARADA itself does not provide a general-purpose browser.
-- User notes: private, local-only workspace content; not published or shared with other NARADA users.
+- Saved references remain private on the device.
 
 ## Submission action
 

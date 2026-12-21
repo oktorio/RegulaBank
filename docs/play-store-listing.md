@@ -8,23 +8,15 @@ This copy is prepared for the first production submission. Re-check character li
 
 ## Short description
 
-Cari, pahami, dan pantau ketentuan perbankan Indonesia dari sumber resmi OJK.
+Cari, simpan, dan baca ketentuan perbankan Indonesia dari sumber resmi OJK.
 
 ## Full description
 
-**NARADA** adalah ruang kerja regulasi perbankan untuk membantu penelusuran ketentuan, membaca keterkaitan antaraturan, menyimpan referensi, dan menyiapkan tindak lanjut secara lebih terstruktur.
+**NARADA** membantu Anda menemukan ketentuan perbankan berdasarkan nomor, judul, atau topik. Simpan referensi yang sering dibaca dan telusuri ketentuan terkait.
 
-Fitur utama:
+Unduh PDF dari OJK untuk membaca secara offline. Cari frasa atau nomor pasal pada teks yang berhasil diekstrak, lalu buka PDF asli untuk memeriksa naskah lengkap. Teks hasil pindai dan tabel mungkin tidak terbaca.
 
-- pencarian berdasarkan nomor, judul, topik, istilah sepadan, dan isi yang telah diindeks;
-- dossier ketentuan dengan status indeks, tanggal efektif, relasi aturan, dan jejak verifikasi;
-- tautan langsung ke sumber resmi OJK;
-- unduh dan pencarian PDF resmi secara offline;
-- bookmark dan catatan lokal;
-- checklist perizinan;
-- pemantauan ketentuan yang akan berlaku dan data yang perlu ditinjau.
-
-NARADA dirancang **offline-first**. Bookmark, catatan, checklist, PDF, dan indeks pencarian disimpan di perangkat dan tidak disinkronkan ke server NARADA.
+Markah, PDF, dan indeks pencarian disimpan di perangkat.
 
 **Penting:** NARADA bukan aplikasi resmi Otoritas Jasa Keuangan (OJK), bukan nasihat hukum, dan tidak menggantikan naskah regulasi yang otoritatif. Status, perubahan, tanggal efektif, kewajiban, dan interpretasi harus selalu diverifikasi pada sumber resmi OJK sebelum digunakan sebagai dasar keputusan.
 
@@ -42,26 +34,26 @@ NARADA dirancang **offline-first**. Bookmark, catatan, checklist, PDF, dan indek
 
 Prepare screenshots from the final signed RC on a current Android phone. Do not use mockups that show features or data not present in the production binary.
 
-1. **Search home** — concise NARADA header, search box, and status shortcuts.
+1. **Search home** — concise NARADA header, search box, and collection tabs.
    - Caption: “Cari ketentuan dengan cepat”
 2. **Search results** — regulation cards and filters.
    - Caption: “Filter berdasarkan status dan subsektor”
-3. **Regulation dossier** — title, status, effective date, source verification.
+3. **Regulation details** — title, status, effective date, source verification.
    - Caption: “Lihat konteks dan sumber resmi”
 4. **Related regulations / changes**.
    - Caption: “Pahami keterkaitan antar ketentuan”
 5. **Offline PDF** — download/index controls.
    - Caption: “Simpan dan telusuri PDF secara offline”
-6. **Checklist**.
-   - Caption: “Kelola checklist perizinan”
+6. **Article search**.
+   - Caption: “Temukan pasal dalam PDF”
 7. **Saved**.
-   - Caption: “Simpan referensi dan catatan lokal”
+   - Caption: “Simpan referensi favorit”
 8. **Info/privacy**.
    - Caption: “Data kerja tetap di perangkat”
 
 ## Feature graphic concept
 
-Use the established NARADA deep-red/batik identity with the three-bar gold mark, the word **NARADA**, and a restrained line such as **“Ruang kerja ketentuan perbankan”**. Do not use the OJK logo or visual treatment that could imply the app is an official OJK product.
+Use the established NARADA deep-red/batik identity with the three-bar gold mark, the word **NARADA**, and a restrained line such as **“Pembaca ketentuan perbankan”**. Do not use the OJK logo or visual treatment that could imply the app is an official OJK product.
 
 ## Publication wording safeguards
 

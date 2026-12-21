@@ -72,8 +72,8 @@ nav { border-bottom: 1px solid var(--line); gap: 16px; flex-wrap: wrap; }
 nav button { border-radius: 0; padding: 0 4px; color: var(--muted); border-bottom: 3px solid transparent; min-height: 54px; }
 nav button[aria-pressed=true] { color: var(--red); border-color: currentColor; }
 .row { justify-content: space-between; padding: 12px 0 0; min-height: 40px; }
-#count { font-size: .9375rem; font-weight: 500; color: var(--muted); flex-shrink: 0; }
-#summary { font-size: .875rem; text-align: right; }
+#count { font-size: .9375rem; font-weight: 500; color: var(--muted); flex-shrink: 0; max-width: 65%; }
+#summary { font-size: .875rem; min-width: 0; overflow-wrap: anywhere; text-align: right; }
 #coverage, .note, #progress, small, footer { font-size: .875rem; font-weight: 400; color: var(--muted); }
 #coverage, #progress:not(:empty) { padding: 8px 0; }
 .result { display: flex; align-items: flex-start; padding: 14px 0; border-bottom: 1px solid var(--line); }

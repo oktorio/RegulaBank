@@ -40,4 +40,5 @@ assert.ok(results("cyber").includes("seojk-29-2022"));
 assert.ok(results("TI").includes("padk-1-2026"));
 assert.ok(results("POJK").every(id => id.startsWith("pojk-")));
 assert.deepEqual(results("constructor"), []);
+assert.ok(results("ketahann siber").includes("seojk-29-2022"));
 console.log("NARADA reader and catalog tests passed.");

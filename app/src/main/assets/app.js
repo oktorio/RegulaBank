@@ -30,7 +30,8 @@
   function highlight(value) {
     if (!query.terms.length) return esc(value);
     const words = query.terms.slice().sort((a, b) => b.length - a.length);
-    const parts = String(value).split(new RegExp("(" + words.join("|") + ")", "ig"));
+    const patterns = words.map(word => word.length < 4 || /\d/.test(word) ? "\\b" + word + "\\b" : word);
+    const parts = String(value).split(new RegExp("(" + patterns.join("|") + ")", "ig"));
     return parts.map((part, i) => i % 2 ? "<mark>" + esc(part) + "</mark>" : esc(part)).join("");
   }
 
@@ -83,6 +84,7 @@
     $("#summary").textContent = filters.join(" · ") + " ×";
     $("#summary").setAttribute("aria-label", "Hapus filter " + filters.join(", "));
     const rows = [];
+    const available = [];
     for (const entry of index) {
       const item = entry.item;
       if ((scope === "saved" && !saved.has(item.id)) || (scope === "pdf" && !pdfs.has(item.id))) continue;
@@ -90,6 +92,7 @@
       const pdf = matches.get(item.id);
       const score = Catalog.score(entry, query) + (pdf ? 30 : 0);
       if (score) rows.push({item, score, pdf});
+      else if (query.reference && !pdfs.has(item.id)) available.push(item);
     }
     rows.sort((a, b) => (sort === "auto" && b.score - a.score)
       || a.item.issued.localeCompare(b.item.issued) * (sort === "old" ? 1 : -1));
@@ -104,7 +107,14 @@
         </button>
         <button data-save="${item.id}" ${bookmark(item)}><svg><use href="#bookmark"/></svg></button>
       </article>`).join("");
-    if (!rows.length) {
+    if (available.length) {
+      $("#results").insertAdjacentHTML("beforeend", `
+        <h2>Nomor ketentuan ditemukan</h2>
+        <p class="note">Buka ketentuan dan unduh PDF untuk mencari “${esc(query.rest)}”.</p>
+        ${available.map(item => `<button class="related" data-open="${item.id}">
+          <b>${esc(item.type + " " + item.number)}</b>${esc(item.title)}</button>`).join("")}`);
+      if (!rows.length) $("#count").textContent = "PDF belum diunduh";
+    } else if (!rows.length) {
       const message = scope === "saved" && !saved.size ? "Ketuk ikon markah di samping judul untuk menyimpan ketentuan."
         : scope === "pdf" && !pdfs.size ? "Buka ketentuan lalu pilih Unduh PDF untuk membacanya di sini."
         : "Coba nomor lain, gunakan kata yang lebih singkat, atau hapus filter.";
@@ -144,6 +154,7 @@
     coverage("");
     render();
     if (!query.rest) return;
+    if (query.reference && !REGULATIONS.some(item => query.accepts(item) && pdfs.has(item.id))) return;
     if (!pdfs.size || !native("findText")) {
       coverage("Pencarian hanya di indeks. Unduh PDF untuk mencari isi pasal.");
       return;
@@ -329,7 +340,7 @@
       if (!current && !$("#library").hidden) search();
     } else downloads.set(id, message);
     if (current?.id !== id) return;
-    if (done && savedCount) openItem(current, $("#find")?.value || query.rest);
+    if (done && savedCount) openItem(current, $("#find")?.value ?? query.rest);
     $("#download").disabled = !done;
     $("#progress").textContent = message;
   };

@@ -25,7 +25,7 @@
 - [ ] Signed release APK passes `apksigner verify`.
 - [ ] Back navigation tested on Android 16.
 - [ ] Edge-to-edge/system insets tested in gesture and 3-button navigation.
-- [ ] Search, filters, detail sheet, bookmarks, notes, checklist, PDF download/open, and clear-data flows tested.
+- [ ] Search, filters, article reader, bookmarks, passage navigation, PDF download/open, and clear-data flows tested.
 - [ ] TalkBack and large-font testing completed on at least one physical device.
 
 ## Signing and distribution

@@ -31,17 +31,42 @@ const Catalog = (() => {
     return field.includes(term);
   }
 
+  function levenshteinAtMostOne(left, right) {
+    if (left === right) return true;
+    if (Math.abs(left.length - right.length) > 1) return false;
+    let edits = 0;
+    let i = 0;
+    let j = 0;
+    while (i < left.length && j < right.length) {
+      if (left[i] === right[j]) {
+        i += 1;
+        j += 1;
+      } else {
+        edits += 1;
+        if (edits > 1) return false;
+        if (left.length > right.length) i += 1;
+        else if (right.length > left.length) j += 1;
+        else {
+          i += 1;
+          j += 1;
+        }
+      }
+    }
+    return edits + (i < left.length || j < right.length ? 1 : 0) <= 1;
+  }
+
   function index(items) {
     return items.map(item => ({
       item,
       number: normalize(item.type + " " + item.number + " " + item.id),
       title: normalize(item.title),
+      words: normalize(item.title + " " + item.topics.join(" ")).split(" "),
       content: normalize([item.summary, item.content, item.category, item.topics.join(" "),
         item.aliases.join(" "), item.changeSummary].join(" "))
     }));
   }
 
-  function score({ item, number, title, content }, q) {
+  function score({ item, number, title, content, words }, q) {
     if (!q.accepts(item)) return 0;
     if (!q.rest) return 1;
     if (/\bpasal\s+\d/.test(q.rest)) return 0; // Route article references to extracted text.
@@ -51,8 +76,9 @@ const Catalog = (() => {
         const weight = contains(number, term) ? 40 : contains(title, term) ? 25 : contains(content, term) ? 10 : 0;
         return i ? weight / 2 : weight;
       }));
-      if (!best) return 0;
-      points += best;
+      if (best) points += best;
+      else if (/^[a-z]{5,}$/.test(group[0]) && words.some(word => levenshteinAtMostOne(word, group[0]))) points++;
+      else return 0;
     }
     return points + (title.includes(q.rest) ? 60 : 0) + (number.includes(q.rest) ? 80 : 0);
   }

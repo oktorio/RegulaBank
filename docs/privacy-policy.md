@@ -2,7 +2,7 @@
 
 **Effective date:** 30 September 2026
 
-NARADA is an Android application for searching and working with curated Indonesian banking regulations. NARADA is not an official OJK application.
+NARADA is an Android application for searching and reading curated Indonesian banking regulations. NARADA is not an official OJK application.
 
 ## Data collected by the developer
 
@@ -12,8 +12,8 @@ NARADA does **not** require an account and does not include advertising, analyti
 
 The following information can be stored locally inside the application sandbox:
 
-- bookmarks and recent searches;
-- personal notes and licensing-checklist progress;
+- bookmarks;
+- previous versions’ local notes, search history and checklist progress, if present after an upgrade;
 - downloaded OJK PDF files; and
 - text indexes generated from downloaded PDFs for offline search.
 

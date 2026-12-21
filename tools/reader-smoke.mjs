@@ -42,6 +42,8 @@ async function smoke() {
   click("[data-scope=saved]");
   expect(document.querySelectorAll(".open").length === 1, "saved");
   click("[data-scope=all]");
+  search("POJK 21/2023 Pasal 12");
+  expect($('[data-open="pojk-21-2023"]') && !$(".snippet"), "undownloaded reference");
   search("SEOJK 29/2022 Pasal 1");
   await settle();
   click('[data-open="seojk-29-2022"]');
@@ -52,7 +54,10 @@ async function smoke() {
   expect($(".hits").textContent.includes("2 / 2"), "next hit");
   window.naradaHandleBack();
   expect($("#query").value === "SEOJK 29/2022 Pasal 1" && $(".open"), "back");
-  search("");
+  search("Pasal 99");
+  await settle();
+  expect($("#showAll") && !$(".open"), "empty result");
+  click("#showAll");
   click("#filters");
   $("#type").value = "POJK";
   $("#type").dispatchEvent(new Event("change", { bubbles: true }));
