@@ -42,7 +42,7 @@ async function smoke() {
     document.body.style.width = width + "px";
     expect(document.body.scrollWidth <= width, "library overflow " + width);
   }
-  document.body.style.width = "";
+  document.body.removeAttribute("style");
   click("[data-scope=saved]");
   expect(document.querySelectorAll(".open").length === 1, "saved");
   click("[data-scope=all]");
@@ -101,7 +101,7 @@ try {
       "--headless", "--disable-gpu", "--window-size=" + width + ",820", "--virtual-time-budget=5500",
       "--dump-dom", "http://127.0.0.1:" + server.address().port
     ], {timeout: 30000});
-    if (!stdout.includes("<body>READER_PASS</body>")) throw Error(stdout.slice(-600));
+    if (!/<body[^>]*>READER_PASS<\/body>/.test(stdout)) throw Error(stdout.slice(-600));
     console.log("Reader smoke passed at requested width " + width);
   }
 } finally { server.close(); }
