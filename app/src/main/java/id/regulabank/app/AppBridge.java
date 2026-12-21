@@ -27,7 +27,9 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.OutputStreamWriter;
 import java.nio.charset.StandardCharsets;
-import java.text.Normalizer;
+import android.webkit.WebView;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
@@ -42,7 +44,8 @@ public final class AppBridge {
     private final Activity activity;
     private final File pdfRoot;
 
-    AppBridge(Activity activity) {
+    AppBridge(Activity activity, WebView webView) {
+        this.webView = webView;
         this.activity = activity;
         this.pdfRoot = new File(activity.getFilesDir(), "pdfs");
         PDFBoxResourceLoader.init(activity.getApplicationContext());
@@ -72,16 +75,7 @@ public final class AppBridge {
         });
     }
 
-    @JavascriptInterface
-    public boolean hasOfflineIndex(String regulationId) {
-        String safeId = sanitizeId(regulationId);
-        if (safeId.isEmpty()) return false;
-        File index = new File(regulationDirectory(safeId), INDEX_FILE);
-        return index.isFile() && index.length() > 0;
-    }
-
-    @JavascriptInterface
-    public int prepareOfflineIndex(String regulationId) {
+    private synchronized int prepareOfflineIndex(String regulationId) {
         String safeId = sanitizeId(regulationId);
         if (safeId.isEmpty()) return 0;
 
@@ -142,68 +136,91 @@ public final class AppBridge {
         return indexed;
     }
 
+    private final ExecutorService reader = Executors.newSingleThreadExecutor();
+    private final WebView webView;
+    private volatile int latest;
+    private volatile boolean closed;
+
+    void destroy() {
+        closed = true;
+        reader.shutdownNow();
+    }
+
+    /** Empty id searches the library. A selected id returns one bounded reading section. */
     @JavascriptInterface
-    public String searchOfflinePdfIndex(String rawQuery) {
-        JSONObject result = new JSONObject();
-        JSONArray matches = new JSONArray();
-        String query = normalize(rawQuery);
-        if (query.length() > MAX_QUERY_LENGTH) query = query.substring(0, MAX_QUERY_LENGTH);
-        String[] terms = query.split("\\s+");
-        int indexedDocuments = 0;
-
-        File[] directories = pdfRoot.listFiles(File::isDirectory);
-        if (directories != null && !query.isEmpty()) {
-            for (File directory : directories) {
-                String safeId = sanitizeId(directory.getName());
-                if (safeId.isEmpty()) continue;
-
-                List<File> pdfs = listPdfs(directory);
-                if (pdfs.isEmpty()) continue;
-                File index = new File(directory, INDEX_FILE);
-                if (!index.isFile() || index.lastModified() < newestModified(pdfs)) {
-                    prepareOfflineIndex(safeId);
-                }
-                if (!index.isFile()) continue;
-
-                indexedDocuments += pdfs.size();
-                String text;
-                try {
-                    text = readText(index);
-                } catch (IOException ignored) {
-                    continue;
-                }
-                String normalizedText = normalize(text);
-                boolean allMatch = true;
-                int firstHit = -1;
-                for (String term : terms) {
-                    if (term.isEmpty()) continue;
-                    int hit = normalizedText.indexOf(term);
-                    if (hit < 0) {
-                        allMatch = false;
-                        break;
+    public void findText(int request, String id, String raw, int hit, int offset) {
+        latest = request;
+        if (closed || id == null || raw == null) return;
+        String selected = sanitizeId(id);
+        if (!id.isEmpty() && selected.isEmpty()) return;
+        String query = raw.substring(0, Math.min(raw.length(), MAX_QUERY_LENGTH)).trim();
+        reader.execute(() -> {
+            if (closed || latest != request) return;
+            JSONObject result = new JSONObject();
+            JSONArray matches = new JSONArray();
+            int searchable = 0, unavailable = 0;
+            try {
+                File[] directories = selected.isEmpty()
+                        ? pdfRoot.listFiles(File::isDirectory) : new File[]{regulationDirectory(selected)};
+                if (directories != null) for (File directory : directories) {
+                    if (closed || latest != request) return;
+                    String safeId = sanitizeId(directory.getName());
+                    if (safeId.isEmpty()) continue;
+                    List<File> pdfs = listPdfs(directory);
+                    if (pdfs.isEmpty()) continue;
+                    File index = new File(directory, INDEX_FILE);
+                    if ((!index.isFile() || index.lastModified() < newestModified(pdfs))
+                            && prepareOfflineIndex(safeId) == 0) {
+                        unavailable++;
+                        continue;
                     }
-                    if (firstHit < 0 || hit < firstHit) firstHit = hit;
-                }
-                if (!allMatch) continue;
-
-                JSONObject match = new JSONObject();
-                try {
+                    String text;
+                    try {
+                        text = readText(index);
+                    } catch (IOException ignored) {
+                        unavailable++;
+                        continue;
+                    }
+                    searchable++;
+                    PdfText.Passage part = PdfText.read(text, query, hit, offset);
+                    if (part == null) continue;
+                    JSONObject match = new JSONObject();
                     match.put("id", safeId);
-                    match.put("snippet", snippet(normalizedText, firstHit));
+                    match.put("count", part.count);
+                    match.put("file", part.file);
+                    if (selected.isEmpty()) {
+                        int start = Math.max(0, part.mark - 70);
+                        int end = Math.min(part.text.length(), part.mark + part.length + 120);
+                        match.put("snippet", part.text.substring(start, end).trim());
+                    } else {
+                        match.put("text", part.text);
+                        match.put("mark", part.mark);
+                        match.put("length", part.length);
+                        match.put("previous", part.previous);
+                        match.put("next", part.next);
+                        match.put("previousFile", part.previousFile);
+                        match.put("nextFile", part.nextFile);
+                    }
                     matches.put(match);
-                } catch (JSONException ignored) {
-                    // Keep returning any other valid matches.
                 }
+                result.put("matches", matches);
+                result.put("searchable", searchable);
+                result.put("unavailable", unavailable);
+            } catch (JSONException | RuntimeException ignored) {
+                deliver(request, "null");
+                return;
             }
-        }
+            deliver(request, result.toString());
+        });
+    }
 
-        try {
-            result.put("matches", matches);
-            result.put("indexedDocuments", indexedDocuments);
-        } catch (JSONException ignored) {
-            return "{\"matches\":[],\"indexedDocuments\":0}";
-        }
-        return result.toString();
+    private void deliver(int request, String json) {
+        activity.runOnUiThread(() -> {
+            if (closed || latest != request) return;
+            String data = JSONObject.quote(json).replace("\u2028", "\\u2028").replace("\u2029", "\\u2029");
+            webView.evaluateJavascript("window.onReaderResult && window.onReaderResult("
+                    + request + ", JSON.parse(" + data + "))", null);
+        });
     }
 
     @JavascriptInterface
@@ -222,7 +239,8 @@ public final class AppBridge {
     }
 
     @JavascriptInterface
-    public int clearOfflineData() {
+    public synchronized int clearOfflineData() {
+        latest++;
         if (!pdfRoot.exists()) return 0;
         return deleteChildren(pdfRoot);
     }
@@ -256,24 +274,6 @@ public final class AppBridge {
         long newest = 0;
         for (File file : files) newest = Math.max(newest, file.lastModified());
         return newest;
-    }
-
-    private String normalize(String value) {
-        String normalized = Normalizer.normalize(value == null ? "" : value, Normalizer.Form.NFD)
-                .replaceAll("\\p{M}+", "")
-                .toLowerCase(Locale.ROOT)
-                .replaceAll("[^a-z0-9]+", " ")
-                .trim();
-        return normalized.replaceAll("\\s+", " ");
-    }
-
-    private String snippet(String text, int hit) {
-        if (text.isEmpty()) return "";
-        int safeHit = Math.max(0, hit);
-        int start = Math.max(0, safeHit - 75);
-        int end = Math.min(text.length(), safeHit + 170);
-        String value = text.substring(start, end).trim();
-        return (start > 0 ? "… " : "") + value + (end < text.length() ? " …" : "");
     }
 
     private String readText(File file) throws IOException {

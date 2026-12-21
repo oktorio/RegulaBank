@@ -7,279 +7,90 @@
     <meta name="color-scheme" content="light">
     <meta http-equiv="Content-Security-Policy"
           content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src https://ojk.go.id https://www.ojk.go.id; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-    <title>NARADA V1.4.0 RC1</title>
+    <title>NARADA · Ketentuan perbankan</title>
     <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="v1.css">
 </head>
 <body>
-    <div class="app-shell">
-        <header class="topbar">
-            <div class="brand-mark" aria-hidden="true">
-                <span></span><span></span><span></span>
-            </div>
-            <div class="brand-copy">
+    <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+        <symbol id="bookmark" viewBox="0 0 24 24"><path d="M6 4q0-1 1-1h10q1 0 1 1v17l-6-4-6 4Z"/></symbol>
+        <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7v.5"/></symbol>
+        <symbol id="filter" viewBox="0 0 24 24"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></symbol>
+        <symbol id="back" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+    </svg>
+    <main id="library">
+        <header>
+            <div class="wrap brand">
+                <span class="logo" aria-hidden="true"><i></i><i></i><i></i></span>
                 <strong>NARADA</strong>
-                <span>Asisten ketentuan perbankan</span>
+                <button id="about" aria-label="Informasi dan privasi"><svg><use href="#info"/></svg></button>
+            </div>
+            <div class="wrap bar">
+                <label class="search">
+                    <svg aria-hidden="true"><use href="#search"/></svg>
+                    <input id="query" type="search" maxlength="160" enterkeyhint="search" autocomplete="off"
+                           aria-label="Cari ketentuan atau pasal" placeholder="Nomor, judul, atau pasal">
+                </label>
+                <button id="filters" aria-expanded="false" aria-controls="options" aria-label="Filter dan urutan">
+                    <svg><use href="#filter"/></svg>
+                </button>
             </div>
         </header>
-
-        <main>
-            <section id="libraryView">
-                <div class="hero">
-                    <div class="search-card">
-                        <div class="search-box">
-                            <svg viewBox="0 0 24 24" aria-hidden="true">
-                                <circle cx="11" cy="11" r="6.5"></circle>
-                                <path d="m16 16 4 4"></path>
-                            </svg>
-                            <input id="searchInput" type="search" autocomplete="off"
-                                   placeholder="Cari nomor, judul, atau isi ketentuan…" aria-label="Cari ketentuan">
-                            <button id="clearSearch" class="clear-search" aria-label="Hapus pencarian">×</button>
-                        </div>
-
-                        <div class="search-modes" role="group" aria-label="Bagian yang dicari">
-                            <button class="mode active" data-mode="all">Semua</button>
-                            <button class="mode" data-mode="number">Nomor</button>
-                            <button class="mode" data-mode="title">Judul</button>
-                            <button class="mode" data-mode="content">Isi</button>
-                        </div>
-                    </div>
-
-                    <div class="quick-searches" id="quickSearches">
-                        <button data-query="izin usaha">izin usaha</button>
-                        <button data-query="modal disetor">modal disetor</button>
-                        <button data-query="fit and proper">fit &amp; proper</button>
-                        <button data-query="keamanan siber">keamanan siber</button>
-                    </div>
-                </div>
-
-                <div class="trust-strip" aria-label="Shortcut ketentuan">
-                    <button class="trust-shortcut" data-shortcut="indexed"><strong id="indexedCount">13</strong><span>Ketentuan</span><small aria-hidden="true">→</small></button>
-                    <button class="trust-shortcut" data-shortcut="upcoming"><strong id="upcomingCount">1</strong><span>Akan berlaku</span><small aria-hidden="true">→</small></button>
-                    <button class="trust-shortcut" data-shortcut="attention"><strong id="attentionCount">0</strong><span>Perlu verifikasi</span><small aria-hidden="true">→</small></button>
-                </div>
-
-                <section class="library">
-                    <div class="recent-searches" id="recentSearches" hidden>
-                        <span>Pencarian terakhir</span>
-                        <div id="recentSearchPills"></div>
-                    </div>
-
-                    <div class="section-heading">
-                        <div>
-                            <span class="kicker" id="resultKicker"></span>
-                            <h2 id="resultTitle">Semua ketentuan</h2>
-                        </div>
-                        <button class="filter-button" id="filterButton" aria-expanded="false" aria-controls="filters">
-                            <svg viewBox="0 0 24 24" aria-hidden="true">
-                                <path d="M4 7h16M7 12h10M10 17h4"></path>
-                            </svg>
-                            Filter
-                            <span id="filterCount" hidden>0</span>
-                        </button>
-                    </div>
-
-                    <div class="filters" id="filters" hidden>
-                        <div class="filter-group">
-                            <span>Subsektor</span>
-                            <div class="filter-pills" id="categoryFilters"></div>
-                        </div>
-                        <div class="filter-group">
-                            <span>Status</span>
-                            <div class="filter-pills" id="statusFilters"></div>
-                        </div>
-                        <div class="filter-group">
-                            <span>Integritas data</span>
-                            <div class="filter-pills" id="integrityFilters"></div>
-                        </div>
-                        <button class="reset-filter" id="resetFilter">Atur ulang filter</button>
-                    </div>
-
-                    <div class="result-meta">
-                        <span id="resultCount"></span>
-                        <span class="offline-search-state" id="offlineSearchState"></span>
-                        <label>
-                            Urutkan
-                            <select id="sortSelect">
-                                <option value="latest">Terbaru</option>
-                                <option value="relevance">Paling relevan</option>
-                                <option value="number">Nomor</option>
-                                <option value="integrity">Perlu review dulu</option>
-                            </select>
-                        </label>
-                    </div>
-
-                    <div class="regulation-list" id="regulationList"></div>
-
-                    <div class="empty-state" id="emptyState" hidden>
-                        <div class="empty-icon">
-                            <svg viewBox="0 0 24 24" aria-hidden="true">
-                                <circle cx="10.5" cy="10.5" r="6"></circle>
-                                <path d="m15 15 4.5 4.5M8 10.5h5"></path>
-                            </svg>
-                        </div>
-                        <h3>Belum ada hasil yang cocok</h3>
-                        <p>Coba kata lebih singkat, istilah sepadan, atau unduh PDF untuk menelusuri naskah lengkap secara offline.</p>
-                        <button id="emptyReset">Lihat semua ketentuan</button>
-                    </div>
-                </section>
+        <div class="wrap">
+            <section id="options" hidden>
+                <label>Jenis<select id="type"><option value="">Semua jenis</option></select></label>
+                <label>Status indeks<select id="status"><option value="">Semua status</option></select></label>
+                <label>Kategori<select id="category"><option value="">Semua kategori</option></select></label>
+                <label>Urutan<select id="sort"><option value="auto">Relevansi</option><option value="new">Terbaru</option><option value="old">Terlama</option></select></label>
+                <button id="reset">Atur ulang</button><button class="primary" id="done">Selesai</button>
             </section>
-
-            <section class="workspace-view" id="alertsView" hidden>
-                <div class="page-intro">
-                    <h2>Pemantauan ketentuan</h2>
-                    <p class="catalog-stamp" id="catalogStamp"></p>
-                </div>
-
-                <div class="view-toolbar">
-                    <label class="switch-row">
-                        <span><strong>Hanya yang tersimpan</strong></span>
-                        <input id="savedAlertsOnly" type="checkbox">
-                    </label>
-                </div>
-                <div class="alert-list" id="alertList"></div>
-                <div class="empty-state compact" id="alertEmpty" hidden>
-                    <h3>Belum ada pengingat untuk koleksi ini</h3>
-                    <p>Simpan ketentuan dari halaman pencarian untuk memantaunya di sini.</p>
-                </div>
-                <p class="workspace-disclaimer">Pengingat berasal dari indeks kurasi lokal. Sinyal freshness otomatis bukan perubahan status hukum dan tetap harus diverifikasi pada sumber resmi OJK.</p>
-            </section>
-
-            <section class="workspace-view" id="checklistView" hidden>
-                <div class="page-intro">
-                    <h2>Checklist perizinan</h2>
-                </div>
-
-                <label class="template-picker">
-                    <span>Pilih template</span>
-                    <select id="checklistSelect"></select>
-                </label>
-
-                <div class="checklist-overview">
-                    <div class="progress-ring" id="checklistProgressRing"><strong id="checklistPercent">0%</strong></div>
-                    <div>
-                        <strong id="checklistTitle"></strong>
-                        <p id="checklistDescription"></p>
-                        <button class="text-action" id="openChecklistRegulation">Buka ketentuan utama</button>
-                    </div>
-                </div>
-
-                <div class="checklist-list" id="checklistList"></div>
-                <button class="secondary-button full-width" id="resetChecklist">Atur ulang template ini</button>
-                <p class="workspace-disclaimer">Checklist adalah template kerja internal. Persyaratan final wajib diverifikasi pada naskah dan korespondensi resmi OJK.</p>
-            </section>
-
-            <section class="saved-view" id="savedView" hidden>
-                <div class="page-intro">
-                    <h2>Tersimpan</h2>
-                </div>
-                <div class="saved-summary">
-                    <div><strong id="savedCount">0</strong><span>Ketentuan</span></div>
-                    <div><strong id="noteCount">0</strong><span>Catatan</span></div>
-                </div>
-                <div class="regulation-list" id="savedList"></div>
-                <div class="empty-state" id="savedEmpty">
-                    <div class="empty-icon">
-                        <svg viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="M7 4.5h10v15l-5-3-5 3z"></path>
-                        </svg>
-                    </div>
-                    <h3>Belum ada ketentuan tersimpan</h3>
-                    <p>Ketuk ikon penanda pada ketentuan yang ingin dipantau.</p>
-                </div>
-            </section>
-
-            <section class="about-view" id="aboutView" hidden>
-                <div class="page-intro">
-                    <h2>Tentang NARADA</h2>
-                    <p>Catatan dan data pribadi tetap di perangkat.</p>
-                </div>
-
-                <div class="notice-card">
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M12 3 2.8 20h18.4z"></path>
-                        <path d="M12 9v4.5M12 17h.01"></path>
-                    </svg>
-                    <div>
-                        <strong>Bukan aplikasi resmi OJK</strong>
-                        <p>NARADA adalah alat bantu penelusuran dan bukan nasihat hukum. Selalu verifikasi naskah, status, perubahan, dan tenggat pada sumber resmi.</p>
-                    </div>
-                </div>
-
-                <h3 class="settings-title">Data offline</h3>
-                <div class="settings-card">
-                    <div class="storage-summary">
-                        <div class="storage-icon">
-                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v14H5zM8 9h8M8 13h5"></path></svg>
-                        </div>
-                        <div><strong id="storageSize">Menghitung…</strong><span id="storageFiles">PDF dan indeks offline</span></div>
-                    </div>
-                    <button class="danger-outline" id="clearOfflineData">Hapus semua PDF offline</button>
-                    <button class="danger-outline danger-strong" id="clearAllLocalData">Hapus seluruh data lokal</button>
-                </div>
-
-                <h3 class="settings-title">Fitur</h3>
-                <div class="feature-grid">
-                    <article><strong>Pencarian cerdas</strong><p>Nomor, judul, isi, sinonim, dan PDF offline.</p></article>
-                    <article><strong>Jejak verifikasi</strong><p>Sumber, status, tanggal pemeriksaan, dan freshness.</p></article>
-                    <article><strong>Data integrity</strong><p>Freshness dipisahkan dari verifikasi manusia.</p></article>
-                    <article><strong>Relasi &amp; perubahan</strong><p>Aturan terkait dan perubahan penting.</p></article>
-                    <article><strong>Privasi lokal</strong><p>Tanpa akun, analitik, atau penyimpanan catatan di server.</p></article>
-                </div>
-
-                <a class="official-hub" href="https://www.ojk.go.id/id/regulasi/">
-                    Buka pusat regulasi OJK
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5"></path></svg>
-                </a>
-                <a class="privacy-link" href="https://github.com/oktorio/RegulaBank/blob/main/docs/privacy-policy.md">Kebijakan privasi</a>
-                <p class="build-label"><span id="catalogBuildLabel">Indeks kurasi lokal</span> · Build V1.4.0 RC1</p>
-            </section>
-        </main>
-
-        <nav class="bottom-nav v1-nav" aria-label="Navigasi utama">
-            <button class="nav-item active" data-view="library">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"></circle><path d="m15 15 4 4"></path></svg>
-                <span>Cari</span>
-            </button>
-            <button class="nav-item" data-view="alerts">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17h12l-1.5-2V10a4.5 4.5 0 0 0-9 0v5zM10 20h4"></path></svg>
-                <span>Pantau</span>
-            </button>
-            <button class="nav-item" data-view="checklist">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h11M8 12h11M8 18h11M4 6h.01M4 12h.01M4 18h.01"></path></svg>
-                <span>Checklist</span>
-            </button>
-            <button class="nav-item" data-view="saved">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5h10v15l-5-3-5 3z"></path></svg>
-                <span>Simpan</span>
-            </button>
-            <button class="nav-item" data-view="about">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 10.8v5M12 7.7h.01"></path></svg>
-                <span>Info</span>
-            </button>
-        </nav>
-    </div>
-
-    <div class="sheet-backdrop" id="sheetBackdrop" hidden></div>
-    <aside class="detail-sheet" id="detailSheet" aria-modal="true" aria-label="Detail ketentuan" role="dialog" tabindex="-1" hidden>
-        <div class="sheet-handle"></div>
-        <div id="detailContent"></div>
-    </aside>
-
-    <div class="confirm-dialog" id="confirmDialog" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmMessage" hidden>
-        <div>
-            <h3 id="confirmTitle">Konfirmasi</h3>
-            <p id="confirmMessage"></p>
-            <div>
-                <button class="secondary-button" id="confirmCancel">Batal</button>
-                <button class="danger-button" id="confirmAction">Hapus</button>
-            </div>
+            <nav aria-label="Koleksi">
+                <button data-scope="all" aria-pressed="true">Semua</button>
+                <button data-scope="saved" aria-pressed="false">Tersimpan</button>
+                <button data-scope="pdf" aria-pressed="false">PDF offline</button>
+            </nav>
+            <div class="row"><h1 id="count" aria-live="polite"></h1><button id="summary" hidden></button></div>
+            <div id="coverage" role="status" hidden></div>
+            <section id="results" aria-label="Daftar ketentuan"></section>
+            <footer>Indeks pilihan · Bukan aplikasi resmi OJK</footer>
         </div>
-    </div>
-    <div class="toast" id="toast" role="status" hidden></div>
-
+    </main>
+    <main id="detail" hidden>
+        <header><div class="wrap brand">
+            <button id="return"><svg aria-hidden="true"><use href="#back"/></svg>Kembali</button>
+            <strong id="reference"></strong>
+            <button id="save" aria-label="Simpan ketentuan"><svg><use href="#bookmark"/></svg></button>
+        </div></header>
+        <div class="wrap" id="article"></div>
+    </main>
+    <main id="information" hidden>
+        <header><div class="wrap brand">
+            <button id="exitInfo"><svg aria-hidden="true"><use href="#back"/></svg>Kembali</button>
+            <strong>Informasi</strong>
+        </div></header>
+        <div class="wrap prose">
+            <h1>NARADA · 1.4.0 RC2</h1>
+            <p>Indeks pilihan ketentuan perbankan. Bukan aplikasi resmi OJK. Periksa status dan naskah terkini di sumber resmi OJK.</p>
+            <h2>Pencarian</h2>
+            <p>Cari nomor seperti SEOJK 29/2022 atau topik seperti keamanan siber. Untuk mencari pasal, unduh PDF pada halaman ketentuan, lalu ketik misalnya Pasal 12. Pencarian PDF mengikuti urutan kata.</p>
+            <p>Teks hasil ekstraksi bisa tidak lengkap. Tabel, gambar, atau halaman hasil pindai mungkin tidak terbaca. Gunakan PDF asli untuk memeriksa kutipan.</p>
+            <h2>Kebijakan privasi</h2>
+            <p>Markah dan dokumen disimpan di perangkat. Pencarian berlangsung secara lokal. NARADA tidak meminta akun atau mengirim riwayat pencarian. Membuka sumber atau mengunduh dokumen menghubungkan perangkat ke OJK.</p>
+            <a href="https://github.com/oktorio/RegulaBank/blob/main/docs/privacy-policy.md">Kebijakan privasi lengkap</a>
+            <h2>Penyimpanan</h2>
+            <p id="storage"></p>
+            <button class="outline" id="erasePdf">Hapus PDF dan indeks</button>
+            <button class="outline" id="eraseAll">Hapus seluruh data lokal</button>
+            <dialog id="confirm" aria-labelledby="warning">
+                <p id="warning"></p>
+                <div class="actions"><button id="cancel" autofocus>Batal</button><button class="primary" id="erase">Hapus</button></div>
+            </dialog>
+        </div>
+    </main>
+    <div role="status" id="toast" hidden></div>
     <script src="data.js"></script>
     <script src="v1-data.js"></script>
+    <script src="search.js"></script>
     <script src="app.js"></script>
 </body>
 </html>

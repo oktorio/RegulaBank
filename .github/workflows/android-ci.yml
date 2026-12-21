@@ -46,6 +46,7 @@ jobs:
           node --check app/src/main/assets/v1-data.js
           node tools/validate-regulatory-data.mjs
           node tools/validate-ui-contract.mjs
+          node tools/reader-smoke.mjs
           node tools/check-release-readiness.mjs --report-only
 
       - name: Unit tests
@@ -62,14 +63,14 @@ jobs:
 
       - name: Prepare artifacts
         run: |
-          cp app/build/outputs/apk/debug/app-debug.apk NARADA-v1.4.0-rc1-debug.apk
-          cp app/build/outputs/bundle/release/app-release.aab NARADA-v1.4.0-rc1-unsigned.aab
+          cp app/build/outputs/apk/debug/app-debug.apk NARADA-v1.4.0-rc2-debug.apk
+          cp app/build/outputs/bundle/release/app-release.aab NARADA-v1.4.0-rc2-unsigned.aab
 
       - name: Upload build log
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: NARADA-v1.4.0-rc1-build-log
+          name: NARADA-v1.4.0-rc2-build-log
           path: build.log
           if-no-files-found: warn
           retention-days: 7
@@ -77,9 +78,9 @@ jobs:
       - name: Upload RC artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: NARADA-v1.4.0-rc1
+          name: NARADA-v1.4.0-rc2
           path: |
-            NARADA-v1.4.0-rc1-debug.apk
-            NARADA-v1.4.0-rc1-unsigned.aab
+            NARADA-v1.4.0-rc2-debug.apk
+            NARADA-v1.4.0-rc2-unsigned.aab
           if-no-files-found: error
           retention-days: 30

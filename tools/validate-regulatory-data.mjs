@@ -10,7 +10,7 @@ import {
 
 const policy = await loadPolicy();
 const baselines = await loadBaselines();
-const { regulations, metadata, alerts, checklists, freshnessPolicy } = await loadRegulatoryData();
+const { regulations, metadata, freshnessPolicy } = await loadRegulatoryData();
 
 const errors = [];
 const warnings = [];
@@ -151,31 +151,6 @@ for (const regulation of regulations) {
   }
 }
 
-for (const alert of alerts) {
-  const scope = `alert:${alert.id || "unknown"}`;
-  if (!alert.id || !alert.regulationId || !alert.level || !alert.date || !alert.title || !alert.message) {
-    error(scope, "Alert is missing a required field.");
-    continue;
-  }
-  if (!ids.has(alert.regulationId)) error(scope, `Unknown regulationId: ${alert.regulationId}`);
-  if (!isIsoDate(alert.date)) error(scope, `Alert date must be a real ISO YYYY-MM-DD date: ${alert.date}`);
-}
-
-for (const checklist of checklists) {
-  const scope = `checklist:${checklist.id || "unknown"}`;
-  if (!checklist.id || !checklist.title || !checklist.regulationId || !Array.isArray(checklist.items)) {
-    error(scope, "Checklist is missing required fields.");
-    continue;
-  }
-  if (!ids.has(checklist.regulationId)) error(scope, `Unknown regulationId: ${checklist.regulationId}`);
-  const itemIds = new Set();
-  for (const item of checklist.items) {
-    if (!item.id || !item.group || !item.title) error(scope, "Checklist item is missing id/group/title.");
-    if (itemIds.has(item.id)) error(scope, `Duplicate checklist item id: ${item.id}`);
-    itemIds.add(item.id);
-  }
-}
-
 if (baselines.schemaVersion !== 1 || baselines.authority !== policy.authority || typeof baselines.records !== "object" || !baselines.records) {
   error("baselines", "Invalid regulatory fingerprint baseline registry.");
 } else {
@@ -211,7 +186,7 @@ if (baselines.schemaVersion !== 1 || baselines.authority !== policy.authority ||
   }
 }
 
-console.log(`RegulaBank regulatory integrity: ${regulations.length} regulations, ${alerts.length} alerts, ${checklists.length} checklists.`);
+console.log(`RegulaBank regulatory integrity: ${regulations.length} regulations.`);
 for (const item of warnings) console.warn(`WARNING [${item.scope}] ${item.message}`);
 for (const item of errors) console.error(`ERROR [${item.scope}] ${item.message}`);
 
