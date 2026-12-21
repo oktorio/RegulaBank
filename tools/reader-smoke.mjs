@@ -37,8 +37,12 @@ async function smoke() {
     $("#query").value = text;
     $("#query").dispatchEvent(new Event("input"));
   }
-  expect($(".open"), "launch");
-  expect(document.documentElement.scrollWidth <= innerWidth, "horizontal overflow");
+  expect($(".open .stamp"), "indexed date");
+  for (const width of [320, 412, 768]) {
+    document.body.style.width = width + "px";
+    expect(document.body.scrollWidth <= width, "library overflow " + width);
+  }
+  document.body.style.width = "";
   click("[data-scope=saved]");
   expect(document.querySelectorAll(".open").length === 1, "saved");
   click("[data-scope=all]");
@@ -49,6 +53,7 @@ async function smoke() {
   click('[data-open="seojk-29-2022"]');
   await settle();
   expect($(".extraction mark")?.textContent === "Pasal 1" && !$(".extraction img"), "extraction");
+  expect($("#download").textContent === "Cek lampiran lain", "offline attachment action");
   click("#nextHit");
   await settle();
   expect($(".hits").textContent.includes("2 / 2"), "next hit");

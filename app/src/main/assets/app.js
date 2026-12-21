@@ -104,6 +104,7 @@
           <strong>${highlight(item.title)}</strong>
           ${pdf ? `<span class="snippet">${highlight(pdf.snippet)}</span><small>${pdf.count} kecocokan di PDF</small>`
             : `<small>${esc(item.category)}${pdfs.has(item.id) ? " · PDF offline" : ""}</small>`}
+          <small class="stamp">Indeks · ${esc(item.verifiedAt || "Belum diverifikasi")}</small>
         </button>
         <button data-save="${item.id}" ${bookmark(item)}><svg><use href="#bookmark"/></svg></button>
       </article>`).join("");
@@ -234,7 +235,7 @@
       <div class="actions">
         <a class="primary" href="${esc(item.source)}">Sumber OJK</a>
         ${count ? `<button id="openPdf" class="outline">Buka PDF (${count})</button>` : ""}
-        ${canDownload ? `<button id="download" class="${count ? "" : "outline"}">${count ? "Perbarui PDF" : "Unduh PDF"}</button>` : ""}
+        ${canDownload ? `<button id="download" class="${count ? "" : "outline"}">${count ? "Cek lampiran lain" : "Unduh PDF"}</button>` : ""}
       </div>
       <p role="status" id="progress"></p>
       ${count && native("findText") ? `
@@ -333,6 +334,7 @@
 
   window.onPdfDownloadUpdate = (id, state, completed, total, message, savedCount) => {
     const done = state === "error" || state === "complete";
+    const hadPdfs = pdfs.has(id);
     if (done) {
       downloads.delete(id);
       needsSearch = true;
@@ -340,9 +342,9 @@
       if (!current && !$("#library").hidden) search();
     } else downloads.set(id, message);
     if (current?.id !== id) return;
-    if (done && savedCount) openItem(current, $("#find")?.value ?? query.rest);
+    if (done && savedCount && state === "complete") openItem(current, $("#find")?.value ?? query.rest);
     $("#download").disabled = !done;
-    $("#progress").textContent = message;
+    $("#progress").textContent = state === "complete" && hadPdfs ? message + " PDF yang sudah ada tetap digunakan." : message;
   };
 
   function storage() {

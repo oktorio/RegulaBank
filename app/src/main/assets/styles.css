@@ -86,6 +86,7 @@ nav button[aria-pressed=true] { color: var(--red); border-color: currentColor; }
 [data-save] { margin: -9px -10px 0 0; color: var(--muted); }
 [data-save][aria-pressed=true] { color: var(--red); }
 button[aria-pressed=true] svg { fill: currentColor; }
+.stamp { display: block; font-size: .8125rem; }
 .snippet { display: block; font-size: 1rem; font-weight: 400; margin: 8px 0; }
 mark { color: inherit; background: #ffe39b; border-radius: 2px; }
 footer, .empty { text-align: center; padding: 30px 0; }
