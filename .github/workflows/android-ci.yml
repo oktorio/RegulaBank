@@ -63,14 +63,14 @@ jobs:
 
       - name: Prepare artifacts
         run: |
-          cp app/build/outputs/apk/debug/app-debug.apk NARADA-v1.4.0-rc2-debug.apk
-          cp app/build/outputs/bundle/release/app-release.aab NARADA-v1.4.0-rc2-unsigned.aab
+          cp app/build/outputs/apk/debug/app-debug.apk NARADA-v1.4.0-rc3-debug.apk
+          cp app/build/outputs/bundle/release/app-release.aab NARADA-v1.4.0-rc3-unsigned.aab
 
       - name: Upload build log
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: NARADA-v1.4.0-rc2-build-log
+          name: NARADA-v1.4.0-rc3-build-log
           path: build.log
           if-no-files-found: warn
           retention-days: 7
@@ -78,9 +78,9 @@ jobs:
       - name: Upload RC artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: NARADA-v1.4.0-rc2
+          name: NARADA-v1.4.0-rc3
           path: |
-            NARADA-v1.4.0-rc2-debug.apk
-            NARADA-v1.4.0-rc2-unsigned.aab
+            NARADA-v1.4.0-rc3-debug.apk
+            NARADA-v1.4.0-rc3-unsigned.aab
           if-no-files-found: error
           retention-days: 30

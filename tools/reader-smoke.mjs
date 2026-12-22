@@ -38,6 +38,7 @@ async function smoke() {
     $("#query").dispatchEvent(new Event("input"));
   }
   expect($(".open .stamp"), "indexed date");
+  expect($(".logo path") && $(".logo").getBoundingClientRect().width >= 36, "book logo");
   for (const width of [320, 412, 768]) {
     document.body.style.width = width + "px";
     expect(document.body.scrollWidth <= width, "library overflow " + width);
@@ -48,7 +49,7 @@ async function smoke() {
   click("[data-scope=all]");
   search("POJK 21/2023 Pasal 12");
   expect($('[data-open="pojk-21-2023"]') && !$(".snippet"), "undownloaded reference");
-  search("SEOJK 29/2022 Pasal 1");
+  search("Pasal 1 SEOJK 29/2022");
   await settle();
   click('[data-open="seojk-29-2022"]');
   await settle();
@@ -58,7 +59,7 @@ async function smoke() {
   await settle();
   expect($(".hits").textContent.includes("2 / 2"), "next hit");
   window.naradaHandleBack();
-  expect($("#query").value === "SEOJK 29/2022 Pasal 1" && $(".open"), "back");
+  expect($("#query").value === "Pasal 1 SEOJK 29/2022" && $(".open"), "back");
   search("Pasal 99");
   await settle();
   expect($("#showAll") && !$(".open"), "empty result");

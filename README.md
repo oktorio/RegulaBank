@@ -6,7 +6,7 @@ NARADA is an Android reader for a curated selection of Indonesian banking regula
 
 ## Release state
 
-Current engineering version is **1.4.0 RC2** (`1.4.0-rc2`).
+Current engineering version is **1.4.0 RC3** (`1.4.0-rc3`).
 
 Production publication is intentionally blocked until the human release gates in `config/release-readiness.json` and `tools/check-release-readiness.mjs` are satisfied.
 
@@ -16,7 +16,7 @@ Production publication is intentionally blocked until the human release gates in
 - Choose **Unduh PDF** in a record. On first use, the reader indexes extractable text from the downloaded files. Search for a phrase like `Pasal 12` in one record or across offline files. A query like `POJK 21/2023 Pasal 12` combines both lookups.
 - Move between matches, sections and attachments. Check the official PDF for layout, tables and exact wording. The index is capped at six million extracted characters per regulation and skips unreadable or encrypted PDFs.
 - Save a reference, copy its citation or follow related rules. Status and verification age appear separately.
-- Use **Informasi** to clear PDF storage or all app data. Upgrading leaves previously stored notes, history and checklist progress on the device. RC2 does not display or edit these legacy records.
+- Use **Informasi** to clear PDF storage or all app data. Upgrading leaves previously stored notes, history and checklist progress on the device. RC3 does not display or edit these legacy records.
 
 ## Architecture
 

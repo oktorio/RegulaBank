@@ -53,7 +53,7 @@ Prepare screenshots from the final signed RC on a current Android phone. Do not 
 
 ## Feature graphic concept
 
-Use the established NARADA deep-red/batik identity with the three-bar gold mark, the word **NARADA**, and a restrained line such as **“Pembaca ketentuan perbankan”**. Do not use the OJK logo or visual treatment that could imply the app is an official OJK product.
+Use the established NARADA deep-red/batik identity with the red and white open book, the word **NARADA**, and a restrained line such as **“Pembaca ketentuan perbankan”**. Do not use the OJK logo or visual treatment that could imply the app is an official OJK product.
 
 ## Publication wording safeguards
 

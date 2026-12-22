@@ -41,4 +41,13 @@ assert.ok(results("TI").includes("padk-1-2026"));
 assert.ok(results("POJK").every(id => id.startsWith("pojk-")));
 assert.deepEqual(results("constructor"), []);
 assert.ok(results("ketahann siber").includes("seojk-29-2022"));
-console.log("NARADA reader and catalog tests passed.");
+const reverse = context.catalog.parse("Pasal12 ayat (2) huruf a POJK 21/2023");
+assert.equal(reverse.rest, "pasal 12 ayat 2 huruf a");
+assert.deepEqual(Array.from(context.entries).filter(r => reverse.accepts(r.item)).map(r => r.item.id), ["pojk-21-2023"]);
+assert.match(html, /<svg class="logo"/);
+for (const name of ["foreground", "monochrome", "legacy"]) {
+  const icon = await fs.readFile(path.join(ROOT, "app/src/main/res/drawable/narada_icon_" + name + ".xml"), "utf8");
+  assert.match(icon, /<vector/);
+  assert.ok(icon.includes("M19,31 C34,32 45,38 53,49"), "Missing book in " + name);
+}
+console.log("NARADA reader, catalog and icon tests passed.");

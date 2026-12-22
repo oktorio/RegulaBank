@@ -46,10 +46,7 @@ header::before {
 header > div { position: relative; }
 .brand, .bar, .row, nav, .search, .actions, .meta { display: flex; align-items: center; gap: 10px; }
 .brand { min-height: 62px; }
-.logo { display: flex; align-items: end; gap: 3px; height: 25px; transform: skew(-10deg); }
-.logo i { width: 6px; background: #f9d497; height: 70%; border-radius: 1px; }
-.logo i:first-child { height: 45%; }
-.logo i:last-child { height: 100%; }
+.logo { width: 40px; height: 38px; stroke: none; }
 #library .brand strong { letter-spacing: .16em; font-size: 1.18rem; }
 header button { color: white; }
 #about, #save { margin: 0 -10px 0 auto; }
@@ -107,7 +104,7 @@ details, .related { border-bottom: 1px solid var(--line); }
 #reader { margin-top: 18px; scroll-margin-top: calc(74px + var(--top)); }
 #reader .search { border: 1px solid #d4c2c3; }
 #passage { padding: 12px 0; }
-.hits { margin-top: 0; justify-content: space-between; }
+.hits { position: sticky; top: calc(62px + var(--top)); background: #fffdfb; border-bottom: 1px solid var(--line); margin-top: 0; justify-content: space-between; }
 .hits button { padding: 0; font-size: .875rem; }
 .extraction { white-space: pre-wrap; font: 1.125rem/1.7 Georgia, serif; margin: 14px 0; user-select: text; }
 #information .outline { margin: 4px 0; }
@@ -120,4 +117,4 @@ dialog::backdrop { background: #27171e88; }
   nav button { font-size: .875rem; }
   .search { padding: 0 8px; }
 }
-@media (max-height: 480px) { header { position: relative; } }
+@media (max-height: 480px) { header { position: relative; } .hits { top: 0; } }

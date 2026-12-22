@@ -294,7 +294,7 @@
 
   let position = {hit:0, offset:-1};
   function read(hit, offset, delay = 0, restoreY = null) {
-    const term = $("#find").value.trim();
+    const term = $("#find").value.trim().replace(/\bpasal(\d)/gi, "Pasal $1");
     const box = $("#passage");
     position = {hit, offset};
     box.innerHTML = '<p role="status">Membaca teks PDF…</p>';
@@ -328,7 +328,13 @@
       }
       $$("[data-offset]").forEach(button => { button.onclick = () => read(hit, Number(button.dataset.offset)); });
       if (restoreY !== null) window.scrollTo(0, restoreY);
-      else if (term || offset >= 0) $("#reader").scrollIntoView({block:"start"});
+      else if (term || offset >= 0) {
+        $("#reader").scrollIntoView({block:"start"});
+        const target = box.querySelector("mark");
+        if (target && target.getBoundingClientRect().bottom > (window.visualViewport?.height || innerHeight) - 24) {
+          target.scrollIntoView({block:"center"});
+        }
+      }
     }, delay);
   }
 

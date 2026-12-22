@@ -7,7 +7,8 @@ const Catalog = (() => {
   }
 
   function parse(input) {
-    const text = normalize(input);
+    const text = normalize(input).replace(/\bpasal(\d)/g, "pasal $1")
+      .replace(/^(pasal \d+[a-z]?(?: ayat \d+)?(?: huruf [a-z])?) (?:dalam |pada )?((?:seojk|pojk|padk) ?\d.*)$/, "$2 $1");
     // Understand both "SEOJK 29/2022" and "29/SEOJK.03/2022".
     const match = text.match(/^(?:(seojk|pojk|padk)\s*)?(?:no(?:mor)? )?(\d{1,3}) (?:((?:seojk|pojk|padk))(?: ?03)? )?(?:tahun )?((?:19|20)\d{2})(?: |$)/);
     const prefix = !match && text.match(/^(pojk|seojk|padk)(?: |$)/);
