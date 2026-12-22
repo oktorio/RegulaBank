@@ -1,29 +1,22 @@
 # NARADA
 
-NARADA is an Android-first regulatory workspace for searching, reading, bookmarking, and working with curated Indonesian banking regulations. The app combines a local curated index, official OJK source links, optional offline PDF indexing, personal notes, and licensing checklists.
+NARADA is an Android reader for a curated selection of Indonesian banking regulations. Search titles and summaries immediately. Download a regulation’s official PDFs to search and read extracted passages offline.
 
 > **Important:** NARADA is not an official OJK application and is not a substitute for authoritative regulation text. Status, amendments, effective dates, obligations, and supervisory conclusions must be verified against official OJK sources.
 
 ## Release state
 
-Current engineering version: **V1.4.0 RC1** (`1.4.0-rc1`).
-
-This release candidate upgrades the Android stack to API 36, migrates local web assets to `WebViewAssetLoader`, adds predictive-back compatible navigation, handles system insets for Android 16 edge-to-edge behavior, introduces adaptive icons, improves accessibility touch targets, adds explicit privacy/data-deletion controls, separates legal-status attention from freshness signals, and prepares signed AAB/APK release automation.
+Current engineering version is **1.4.0 RC3** (`1.4.0-rc3`).
 
 Production publication is intentionally blocked until the human release gates in `config/release-readiness.json` and `tools/check-release-readiness.mjs` are satisfied.
 
-## Current capabilities
+## Finding a regulation or article
 
-- Search by regulation number, title, indexed content, aliases, and synonyms.
-- Open curated dossiers with legal-status metadata, effective date, related rules, verification provenance, and action notes.
-- Download official OJK PDF attachments for offline use.
-- Build a local text index from downloaded PDFs for offline search.
-- Save bookmarks, personal notes, regulatory alerts, and licensing checklists locally on the device.
-- Copy and share citations through constrained Android bridges.
-- Delete PDFs only or erase the entire local workspace from the Info screen.
-- Validate curated regulatory records automatically before merge.
-- Monitor official OJK sources for reachability, server signals, visible-text fingerprints, and unindexed banking-related candidates.
-- Keep freshness/integrity signals separate from human legal-status verification.
+- Enter a topic, a number such as `SEOJK 29/2022`, or a full citation. Narrow results by type, indexed status, category, saved references or offline availability.
+- Choose **Unduh PDF** in a record. On first use, the reader indexes extractable text from the downloaded files. Search for a phrase like `Pasal 12` in one record or across offline files. A query like `POJK 21/2023 Pasal 12` combines both lookups.
+- Move between matches, sections and attachments. Check the official PDF for layout, tables and exact wording. The index is capped at six million extracted characters per regulation and skips unreadable or encrypted PDFs.
+- Save a reference, copy its citation or follow related rules. Status and verification age appear separately.
+- Use **Informasi** to clear PDF storage or all app data. Upgrading leaves previously stored notes, history and checklist progress on the device. RC3 does not display or edit these legacy records.
 
 ## Architecture
 
@@ -67,7 +60,7 @@ See `docs/privacy-policy.md`, `docs/data-safety.md`, and `SECURITY.md`.
 
 Automated monitoring produces **evidence only**. It must not automatically change legal status, effective date, interpretation, amendment relationships, or supervisory conclusions.
 
-The static validator checks record format, supported status values, official OJK URLs, verification metadata, referential integrity, freshness fields, alerts, and checklist references.
+The static validator checks record format, supported status values, official OJK URLs, verification metadata, referential integrity, and freshness fields.
 
 The online monitor checks source reachability, redirects, selected HTTP metadata, visible-text SHA-256 fingerprints, review age, and unindexed banking-related candidates. Fingerprint comparison is meaningful only after a human reviewer explicitly approves a baseline.
 
@@ -109,6 +102,7 @@ gradle :app:bundleRelease
 ```bash
 node tools/validate-regulatory-data.mjs
 node tools/validate-ui-contract.mjs
+node tools/reader-smoke.mjs  # requires google-chrome
 node tools/check-release-readiness.mjs --report-only
 ```
 

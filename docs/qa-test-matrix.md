@@ -5,16 +5,16 @@ Record actual test evidence before production. A checked box should correspond t
 | Area | API 24 | API 30 | API 35 | API 36 |
 | --- | --- | --- | --- | --- |
 | Cold launch | ☐ | ☐ | ☐ | ☐ |
-| Search / clear / search modes | ☐ | ☐ | ☐ | ☐ |
-| Filters / sort / dashboard shortcuts | ☐ | ☐ | ☐ | ☐ |
+| Search / clear / number formats | ☐ | ☐ | ☐ | ☐ |
+| Filters / sort / saved and offline views | ☐ | ☐ | ☐ | ☐ |
 | Open/close regulation detail | ☐ | ☐ | ☐ | ☐ |
 | System Back from detail/dialog/subpage | ☐ | ☐ | ☐ | ☐ |
 | Gesture navigation / bottom inset | n/a | ☐ | ☐ | ☐ |
 | 3-button navigation / bottom inset | ☐ | ☐ | ☐ | ☐ |
 | Display cutout / status-bar inset | ☐ | ☐ | ☐ | ☐ |
 | Bookmark persistence | ☐ | ☐ | ☐ | ☐ |
-| Note persistence and deletion | ☐ | ☐ | ☐ | ☐ |
-| Checklist persistence/reset | ☐ | ☐ | ☐ | ☐ |
+| Upgrade preserves legacy storage | ☐ | ☐ | ☐ | ☐ |
+| Exact article numbers / previous and next match | ☐ | ☐ | ☐ | ☐ |
 | OJK external link | ☐ | ☐ | ☐ | ☐ |
 | Official PDF download/open | ☐ | ☐ | ☐ | ☐ |
 | Offline PDF search | ☐ | ☐ | ☐ | ☐ |
@@ -38,6 +38,6 @@ Record actual test evidence before production. A checked box should correspond t
 
 - ☐ Primary controls expose meaningful TalkBack labels.
 - ☐ Focus returns to the invoking control when modal/detail closes.
-- ☐ Detail and confirmation dialogs trap keyboard/focus navigation appropriately.
+- ☐ Hidden screens are excluded from focus and confirmation dialogs trap focus.
 - ☐ Important controls retain approximately 48dp minimum touch targets.
 - ☐ Text remains usable at large Android font sizes without hiding critical actions.

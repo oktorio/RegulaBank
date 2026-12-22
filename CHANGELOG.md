@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.4.0 RC2 — 21 December 2026
+
+- Center the library on search, bookmarks and offline reading. Remove the dashboard, licensing checklists, alerts and note editing. Preserve existing storage on upgrade.
+- Accept short and full references. Search phrases within individual PDF attachments and read matches in context.
+- Run PDF extraction and search on a background worker. Add catalog, reader navigation and text boundary tests.
+
 ## 1.4.0 RC1 — 30 September 2026
 
 ### Android platform

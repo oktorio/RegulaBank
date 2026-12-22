@@ -75,7 +75,7 @@ public class MainActivity extends ComponentActivity {
         settings.setDisplayZoomControls(false);
 
         pdfDownloadBridge = new PdfDownloadBridge(this, webView);
-        appBridge = new AppBridge(this);
+        appBridge = new AppBridge(this, webView);
         webView.addJavascriptInterface(pdfDownloadBridge, "AndroidApp");
         webView.addJavascriptInterface(appBridge, "NativeApp");
 
@@ -176,6 +176,7 @@ public class MainActivity extends ComponentActivity {
     @Override
     protected void onDestroy() {
         if (pdfDownloadBridge != null) pdfDownloadBridge.destroy();
+        if (appBridge != null) appBridge.destroy();
         if (webView != null) {
             webView.removeJavascriptInterface("AndroidApp");
             webView.removeJavascriptInterface("NativeApp");

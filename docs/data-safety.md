@@ -11,7 +11,7 @@ This document is the release-team worksheet for the current offline-first build.
 - **Crash-reporting SDK?** No.
 - **Location, camera, microphone, contacts, phone, SMS, health, financial-account or advertising permissions?** No.
 - **Internet permission?** Yes, for official OJK document/source access.
-- **Local user content?** Bookmarks, notes, checklist progress, recent searches, PDFs, and PDF text indexes remain in the app sandbox.
+- **Local user content?** Bookmarks, PDFs, extracted text indexes and legacy records from earlier versions remain in the app sandbox. New searches are not saved.
 - **Cloud backup / device transfer of workspace data?** Explicitly excluded.
 - **User-initiated sharing?** Yes. Copy/share actions may send selected citation text to the Android clipboard or a user-selected external app. Treat these as user-initiated transfers rather than developer collection.
 - **External browsing?** Yes. Official HTTPS sources open in the user's browser; OJK/browser/network-provider policies then apply.
